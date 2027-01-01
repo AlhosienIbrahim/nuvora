@@ -42,6 +42,7 @@ git push -u origin HEAD
 | JWT_SECRET | قيمة عشوائية مستقلة عن التطوير، أنشئها محليًا باستخدام ‎`openssl rand -hex 48` |
 | NEXT_PUBLIC_URL | رابط الموقع النهائي بصيغة https://your-project.vercel.app بدون شرطة في الآخر |
 | LOCAL_DEMO | false |
+| PORTFOLIO_DEMO | true لمحاكاة الطلبات فقط مع ترك مفاتيح Stripe فارغة. الوضع الافتراضي false |
 | STRIPE_SECRET_KEY | اتركه فارغًا أو استخدم مفتاح اختبار يبدأ بـ sk_test_ |
 | STRIPE_WEBHOOK_SECRET | اتركه فارغًا عند تعطيل الدفع، أو استخدم سر نقطة استقبال الاختبار الذي يبدأ بـ whsec_ |
 
@@ -49,7 +50,11 @@ git push -u origin HEAD
 
 يشغّل أمر البناء `npm run check:deploy` ثم next build. الفحص يراجع الصيغ ولا يثبت صلاحية الاتصال أو صحة المفاتيح. لا تُستخدم ملفات .env.local تلقائيًا عند تشغيل الفحص وحده. للاختبار المحلي مع ملف منفصل غير متتبّع استخدم `node --env-file=.env.production.local scripts/check-deploy.mjs`.
 
-## 4. الدفع التجريبي الاختياري
+## 4. الدفع التجريبي
+
+للعرض بدون بطاقة فعّل `PORTFOLIO_DEMO=true` واترك مفاتيح Stripe فارغة. تُحفظ الطلبات بحالة `simulated` مع إشعار، من غير حجز مخزون أو شحن أو إضافة للإيرادات. أعد النشر بعد تغيير الإعدادات.
+
+### اختبار Stripe الاختياري بعد تعطيل المحاكاة
 
 داخل بيئة اختبار Stripe سجّل endpoint بعنوان ‎`https://YOUR-DOMAIN/api/webhook` وحدد checkout.session.completed وcheckout.session.expired. انسخ سر هذه النقطة إلى إعدادات Vercel. لا تستخدم سر Stripe CLI المحلي. الموقع يتحقق من توقيع الطلب ويُتمّ العملية بعد التحقق من السعر والعملة ومعرّف الطلب. [دليل Stripe للـwebhooks](https://docs.stripe.com/webhooks).
 

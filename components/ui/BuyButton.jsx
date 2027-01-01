@@ -55,6 +55,11 @@ export default function BuyButton({ productId }) {
                   ? "Place demo order · No charge"
                   : "Buy Now"}
       </button>
+      {demo && (
+        <p className="mt-2 text-sm">
+          Simulation only. No card required and nothing will be shipped.
+        </p>
+      )}
       <p role="alert">{error}</p>
     </>
   );

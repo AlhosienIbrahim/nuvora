@@ -63,7 +63,9 @@ function SuccessContent() {
       </h1>
 
       <p className="text-gray-600 dark:text-gray-400 mb-2">
-        Thank you for your purchase. Your order has been confirmed.
+        {result.demo
+          ? "Saved to My Orders. No payment was taken and nothing will be shipped."
+          : "Thank you for your purchase. Your order has been confirmed."}
       </p>
 
       {sessionId && (

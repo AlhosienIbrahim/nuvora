@@ -16,6 +16,7 @@ const badges = {
   processing: [Package, "bg-blue-100 text-blue-800"],
   shipped: [Truck, "bg-indigo-100 text-indigo-800"],
   delivered: [CheckCircle, "bg-green-100 text-green-800"],
+  simulated: [CheckCircle, "bg-indigo-100 text-indigo-800"],
   paid: [CheckCircle, "bg-green-100 text-green-800"],
   cancelled: [XCircle, "bg-red-100 text-red-800"],
 };

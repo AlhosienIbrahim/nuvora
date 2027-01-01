@@ -1,6 +1,7 @@
 import { api, fail } from "@/lib/api";
 import { demo, stripe, transition } from "@/lib/payment";
 import mongoose from "mongoose";
+import Notification from "@/models/Notifications";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
 import { randomUUID } from "node:crypto";
@@ -13,16 +14,30 @@ export const POST = api("user", async ({ user, request }) => {
   if (!demo && !process.env.STRIPE_WEBHOOK_SECRET)
     fail(503, "Configure Stripe webhooks first");
   const order = await mongoose.connection.transaction(async (session) => {
-    const p = await Product.findOneAndUpdate(
-      { _id: productId, isActive: true, stock: { $gt: 0 }, currency: "USD" },
-      { $inc: { stock: -1 } },
-      { session },
-    );
+    const filter = {
+      _id: productId,
+      isActive: true,
+      stock: { $gt: 0 },
+      currency: "USD",
+    };
+    const p = demo
+      ? await Product.findOne(filter).session(session)
+      : await Product.findOneAndUpdate(
+          filter,
+          { $inc: { stock: -1 } },
+          { session },
+        );
     if (!p) fail(409, "Product unavailable");
+    const demoId = demo ? "demo_" + randomUUID() : null;
     const [order] = await Order.create(
       [
         {
           user: user._id,
+          ...(demoId && {
+            status: "simulated",
+            stripeSessionId: demoId,
+            paymentResult: { id: demoId, status: "simulated" },
+          }),
           totalPrice: p.price,
           orderItems: [
             {
@@ -37,20 +52,27 @@ export const POST = api("user", async ({ user, request }) => {
       ],
       { session },
     );
+    if (demo) {
+      await Notification.create(
+        [
+          {
+            user: user._id,
+            message:
+              "Demo order #" +
+              order.id.slice(-8) +
+              " confirmed · No charge or shipment",
+            type: "success",
+          },
+        ],
+        { session },
+      );
+    }
     return order;
   });
+  if (demo) return { url: "/success?session_id=" + order.stripeSessionId };
   try {
     const base = process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
     const item = order.orderItems[0];
-    if (demo) {
-      order.stripeSessionId = "demo_" + randomUUID();
-      await order.save();
-      await transition({ _id: order._id, status: "pending" }, "paid", {
-        id: order.stripeSessionId,
-        status: "simulated",
-      });
-      return { url: "/success?session_id=" + order.stripeSessionId };
-    }
     const checkout = await client.checkout.sessions.create({
       mode: "payment",
       payment_method_types: ["card"],

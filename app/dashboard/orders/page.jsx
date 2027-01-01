@@ -24,6 +24,7 @@ export default function Orders() {
             {[
               "pending",
               "paid",
+              "simulated",
               "processing",
               "shipped",
               "delivered",

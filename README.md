@@ -37,9 +37,9 @@ Stop the server with Ctrl+C. The local database persists between runs. Leave Str
 
 ## Order flow
 
-The [checkout route](./app/api/orders/checkout/route.js) reads the product price from MongoDB and reserves one unit in a transaction. The order stores the original item details, so later catalog edits do not change the purchase record.
+The [checkout route](./app/api/orders/checkout/route.js) reads the product price from MongoDB. Stripe checkout reserves one unit in a transaction. The order stores the original item details, so later catalog edits do not change the purchase record.
 
-For Stripe Checkout, the [webhook](./app/api/webhook/route.js) verifies the signature. The [payment handler](./lib/payment.js) checks the session, order ID, amount and currency before marking a pending order paid. An expired checkout releases its reservation. Demo orders are excluded from revenue.
+For Stripe Checkout, the [webhook](./app/api/webhook/route.js) verifies the signature. The [payment handler](./lib/payment.js) checks the session, order ID, amount and currency before marking a pending order paid. An expired checkout releases its reservation. Demo orders leave stock unchanged and are excluded from revenue and fulfillment.
 
 ## Development
 

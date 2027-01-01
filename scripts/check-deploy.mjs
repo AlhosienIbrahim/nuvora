@@ -44,6 +44,10 @@ valid(
 );
 valid("LOCAL_DEMO disabled", !LOCAL_DEMO || LOCAL_DEMO === "false");
 valid(
+  "Demo checkout requires Stripe to be disabled",
+  process.env.PORTFOLIO_DEMO !== "true" || (!key && !hook),
+);
+valid(
   "Portfolio checkout disabled or Stripe test pair",
   (!key && !hook) ||
     (key?.startsWith("sk_test_") && hook?.startsWith("whsec_")),
