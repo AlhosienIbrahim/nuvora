@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ShoppingBag } from "lucide-react";
 import StoreView from "@/components/ui/StoreView";
-import OrdersTable from "@/components/ui/OrdersTable";
+import OrdersTable, { adminStatusLabel } from "@/components/ui/OrdersTable";
 export default function Orders() {
   const [status, setStatus] = useState("");
   return (
@@ -30,7 +30,9 @@ export default function Orders() {
               "delivered",
               "cancelled",
             ].map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>
+                {adminStatusLabel(s)}
+              </option>
             ))}
           </select>
         </label>

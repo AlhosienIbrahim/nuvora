@@ -6,6 +6,10 @@ import {
   CheckCircle,
   XCircle,
 } from "lucide-react";
+export function adminStatusLabel(status) {
+  return status === "simulated" ? "Completed" : status;
+}
+
 const next = {
   paid: "processing",
   processing: "shipped",
@@ -16,7 +20,7 @@ const badges = {
   processing: [Package, "bg-blue-100 text-blue-800"],
   shipped: [Truck, "bg-indigo-100 text-indigo-800"],
   delivered: [CheckCircle, "bg-green-100 text-green-800"],
-  simulated: [CheckCircle, "bg-indigo-100 text-indigo-800"],
+  simulated: [CheckCircle, "bg-green-100 text-green-800"],
   paid: [CheckCircle, "bg-green-100 text-green-800"],
   cancelled: [XCircle, "bg-red-100 text-red-800"],
 };
@@ -68,7 +72,10 @@ export default function OrdersTable({ orders, mutate, busy }) {
                 {full && (
                   <td>
                     {o.orderItems.map((i) => (
-                      <div key={i._id} className="flex w-max gap-2 items-center py-1">
+                      <div
+                        key={i._id}
+                        className="flex w-max gap-2 items-center py-1"
+                      >
                         {i.image ? (
                           <img
                             alt=""
@@ -95,7 +102,7 @@ export default function OrdersTable({ orders, mutate, busy }) {
                     }
                   >
                     {full && <Icon size={14} />}
-                    {o.status}
+                    {adminStatusLabel(o.status)}
                   </span>
                 </td>
                 <td className="text-gray-600 dark:text-gray-300">
