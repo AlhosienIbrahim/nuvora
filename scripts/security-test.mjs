@@ -6,6 +6,7 @@ import { once } from "node:events";
 import { MongoMemoryReplSet } from "mongodb-memory-server-core";
 import mongoose from "mongoose";
 import next from "next";
+import Stripe from "stripe";
 
 const db = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
 const origin = "http://localhost:3015";
@@ -16,6 +17,7 @@ Object.assign(process.env, {
   MONGO_URI: uri,
   NEXT_PUBLIC_URL: origin,
   LOCAL_DEMO: "false",
+  PORTFOLIO_DEMO: "false",
   STRIPE_SECRET_KEY: "",
   STRIPE_WEBHOOK_SECRET: "",
 });
@@ -78,6 +80,70 @@ try {
 
   const client = await mongoose.createConnection(uri).asPromise();
   try {
+    // Signed fixtures only. No calls to Stripe or the deployed database.
+    process.env.STRIPE_SECRET_KEY =
+      "sk_test_" + randomBytes(24).toString("hex");
+    const secret = randomBytes(32).toString("hex");
+    process.env.STRIPE_WEBHOOK_SECRET = secret;
+    const { ObjectId } = mongoose.Types;
+    const product = new ObjectId();
+    await client.collection("products").insertOne({ _id: product, stock: 3 });
+    for (const expired of [false, true]) {
+      const _id = new ObjectId();
+      const id = "cs_test_" + _id;
+      await client.collection("orders").insertOne({
+        _id,
+        user: new ObjectId(user._id),
+        stripeSessionId: id,
+        stripeTest: true,
+        totalPrice: 25,
+        status: "pending",
+        orderItems: [{ product, qty: 1 }],
+      });
+      const payload = JSON.stringify({
+        type: expired
+          ? "checkout.session.expired"
+          : "checkout.session.completed",
+        data: {
+          object: {
+            id,
+            metadata: { orderId: String(_id), store: "nuvora" },
+            status: expired ? "expired" : "complete",
+            livemode: false,
+            payment_status: expired ? "unpaid" : "paid",
+            currency: "usd",
+            amount_total: 2500,
+          },
+        },
+      });
+      const signature = Stripe.webhooks.generateTestHeaderString({
+        payload,
+        secret,
+      });
+      for (const sig of ["invalid", signature, signature]) {
+        const response = await fetch(base + "webhook", {
+          method: "POST",
+          headers: { "stripe-signature": sig },
+          body: payload,
+        });
+        assert.equal(response.status, sig === "invalid" ? 400 : 200);
+      }
+      const order = await client.collection("orders").findOne({ _id });
+      assert.equal(order.status, expired ? "cancelled" : "simulated");
+    }
+    assert.equal(
+      (await client.collection("products").findOne({ _id: product })).stock,
+      3,
+    );
+    assert.equal(
+      await client
+        .collection("notifications")
+        .countDocuments({ user: new ObjectId(user._id) }),
+      2,
+    );
+    console.log(
+      "PASS: Stripe sandbox completion, expiry, signature, replay and stock",
+    );
     const counters = client.collection("requestwindows");
     assert.ok((await counters.countDocuments()) >= 3);
     await counters.updateMany({}, { $set: { count: 100 } });

@@ -13,6 +13,7 @@ export const POST = api("public", async ({ request }) => {
     fail(400, "Invalid signature");
   }
   if (
+    event.data.object.metadata?.store === "nuvora" &&
     ["checkout.session.completed", "checkout.session.expired"].includes(
       event.type,
     )

@@ -55,6 +55,16 @@ export default function BuyButton({ productId }) {
                   ? "Place demo order · No charge"
                   : "Buy Now"}
       </button>
+      {mode?.test && mode.available && (
+        <aside className="mt-4 rounded-xl bg-indigo-50 p-4 text-sm text-indigo-950 dark:bg-indigo-950 dark:text-indigo-100">
+          <strong>Use this test Visa on Stripe</strong>
+          <p className="my-2 font-mono text-base">4242 4242 4242 4242</p>
+          <p>Expiry 12/34 · CVC 123</p>
+          <p className="mt-2">
+            Use test details only. No real payment or shipment.
+          </p>
+        </aside>
+      )}
       {demo && (
         <p className="mt-2 text-sm">
           Simulation only. No card required and nothing will be shipped.

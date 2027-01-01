@@ -19,6 +19,7 @@ const orderSchema = new mongoose.Schema(
             status:{type:String},
             email_address:{type:String},
         },
+        stripeTest: {type:Boolean, default:false},
         stripeSessionId:{type:String, unique:true, sparse:true},
     },
     {timestamps:true}

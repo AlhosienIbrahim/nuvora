@@ -1,5 +1,5 @@
 import { api, fail } from "@/lib/api";
-import { demo, stripe, transition } from "@/lib/payment";
+import { demo, stripe, stripeTest, transition } from "@/lib/payment";
 import mongoose from "mongoose";
 import Notification from "@/models/Notifications";
 import Order from "@/models/Order";
@@ -20,13 +20,14 @@ export const POST = api("user", async ({ user, request }) => {
       stock: { $gt: 0 },
       currency: "USD",
     };
-    const p = demo
-      ? await Product.findOne(filter).session(session)
-      : await Product.findOneAndUpdate(
-          filter,
-          { $inc: { stock: -1 } },
-          { session },
-        );
+    const p =
+      demo || stripeTest
+        ? await Product.findOne(filter).session(session)
+        : await Product.findOneAndUpdate(
+            filter,
+            { $inc: { stock: -1 } },
+            { session },
+          );
     if (!p) fail(409, "Product unavailable");
     const demoId = demo ? "demo_" + randomUUID() : null;
     const [order] = await Order.create(
@@ -38,6 +39,7 @@ export const POST = api("user", async ({ user, request }) => {
             stripeSessionId: demoId,
             paymentResult: { id: demoId, status: "simulated" },
           }),
+          stripeTest,
           totalPrice: p.price,
           orderItems: [
             {
@@ -77,7 +79,17 @@ export const POST = api("user", async ({ user, request }) => {
       mode: "payment",
       payment_method_types: ["card"],
       customer_email: user.email,
-      metadata: { orderId: order.id },
+      metadata: { orderId: order.id, store: "nuvora" },
+      ...(stripeTest
+        ? {
+            custom_text: {
+              submit: {
+                message:
+                  "Test only. Use 4242 4242 4242 4242, a future expiry date and CVC 123. No charge or shipment.",
+              },
+            },
+          }
+        : {}),
       line_items: [
         {
           quantity: 1,
@@ -110,5 +122,5 @@ export const GET = api("user", () => ({
   available:
     demo ||
     Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET),
-  test: process.env.STRIPE_SECRET_KEY?.startsWith("sk_test_") || false,
+  test: stripeTest,
 }));
