@@ -1,40 +1,61 @@
-[دليل النشر على Vercel](./DEPLOY.md)
+# Nuvora
 
-[تشغيل متجر Nuvora محليًا وشرح الملفات](./NUVORA.md)
+A full-stack electronics store built with **Next.js, React, MongoDB and Stripe Checkout**. Customers can search the catalog in English or Arabic, order a product and follow its progress. Store managers can edit inventory and update fulfillment from a separate dashboard.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+[Run locally](#run-locally) · [Order flow](#order-flow) · [Deployment guide](./DEPLOY.md) · [دليل التشغيل بالعربية](./NUVORA.md)
 
-## Getting Started
+![Nuvora storefront with a MacBook and product navigation](docs/images/home.jpg)
 
-Set `MONGO_URI` to your MongoDB connection string and `JWT_SECRET` to your token-signing secret in `.env.local`.
+## Explore the store
 
-Start the development server with one of these commands.
+| Shopping assistant | Admin dashboard |
+| --- | --- |
+| ![A laptop search with a matching product](docs/images/chat.jpg) | ![Dashboard with store metrics and sample orders](docs/images/dashboard.jpg) |
+| Try “earbuds under 100” or “عايز لابتوب تحت ١٠٠٠”. The assistant matches keywords and price limits against in-stock products. | Review recent purchases, edit product details and move paid orders through processing, shipping and delivery. |
+
+Screenshots use sample data. The assistant uses catalog search rules and a small Arabic vocabulary. It does not require an external language service.
+
+## Run locally
+
+Use Node.js 24 and npm. On first launch, the local runner downloads a MongoDB binary and starts a single-node replica set for transactions.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/AlhosienIbrahim/nuvora.git
+cd nuvora
+npm ci
+npm run local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [127.0.0.1:3000](http://127.0.0.1:3000). A fresh installation includes four products and a local admin account. No Atlas or Stripe account is required for this walkthrough.
 
-You can start editing the page by modifying `app/page.jsx`. The page auto-updates as you edit the file.
+1. Register a customer account and select a product.
+2. Choose **Place demo order · No charge**. Check **Orders** and **Notifications**.
+3. In a separate browser profile, sign in using the generated local credentials in `~/.local/share/nuvora-local/admin.txt`. Keep that file private.
+4. Open **Admin → Manage Orders**, update the status and refresh the customer's notifications.
 
-## Learn More
+Stop the server with Ctrl+C. The local database persists between runs. Leave Stripe keys unset for the local demo.
 
-To learn more about Next.js, take a look at the following resources:
+## Order flow
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The [checkout route](./app/api/orders/checkout/route.js) reads the product price from MongoDB and reserves one unit in a transaction. The order stores the original item details, so later catalog edits do not change the purchase record.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+For Stripe Checkout, the [webhook](./app/api/webhook/route.js) verifies the signature. The [payment handler](./lib/payment.js) checks the session, order ID, amount and currency before marking a pending order paid. An expired checkout releases its reservation. Demo orders are excluded from revenue.
 
-## Deploy on Vercel
+## Development
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | Purpose |
+| --- | --- |
+| `npm run local` | Start the isolated development store |
+| `npm run dev` | Use your own MongoDB replica set and environment settings |
+| `npm run lint` | Check the code with ESLint |
+| `npm run test:security` | Build and run integration checks against a temporary local database |
+| `npm run build:portfolio` | Validate deployment settings and build the portfolio version |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For a hosted database, copy [.env.example](./.env.example) to `.env.local` and supply a database URI and a unique random JWT secret of at least 32 characters. Keep credentials out of Git. The portfolio build requires a canonical HTTPS origin, disables local simulation and accepts either no payment keys or a Stripe test key and webhook secret. See the [deployment checklist](./DEPLOY.md) before publishing.
+
+## Implementation
+
+- **Interface** — Next.js App Router, React, Tailwind CSS and Lucide icons.
+- **Data** — Mongoose models for products, users, orders, notifications and revoked sessions.
+- **Access control** — HTTP-only session cookies, server-side role checks, origin checks on writes and database-backed request limits.
+- **Photography** — [Product and cover image sources](./NUVORA.md#الصور-الفوتوغرافية).
