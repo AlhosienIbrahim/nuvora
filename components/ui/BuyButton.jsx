@@ -51,7 +51,7 @@ export default function BuyButton({ productId }) {
             : !mode.available
               ? "Checkout unavailable"
               : mode.test
-                ? "Continue to Stripe"
+                ? "Checkout"
                 : demo
                   ? "Place demo order · No charge"
                   : "Buy Now"}
