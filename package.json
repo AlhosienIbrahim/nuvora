@@ -6,17 +6,33 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "local": "node scripts/local.mjs",
+    "check:deploy": "node scripts/check-deploy.mjs",
+    "build:portfolio": "npm run check:deploy && next build",
+    "test:security": "NEXT_PUBLIC_URL=http://localhost:3015 next build && node scripts/security-test.mjs"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.9.0",
+    "geist": "^1.10.0",
+    "jose": "^6.2.15",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.67.0",
+    "mongoose": "^9.14.2",
     "next": "16.4.5",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "stripe": "^23.1.0",
+    "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "mongodb-memory-server-core": "^12.1.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4"
   }
 }

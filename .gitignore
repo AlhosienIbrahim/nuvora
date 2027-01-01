@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.nuvora/
+!.env.example
+dbConnectionLink.txt
+admin.txt
