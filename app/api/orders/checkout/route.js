@@ -77,7 +77,7 @@ export const POST = api("user", async ({ user, request }) => {
     const item = order.orderItems[0];
     const checkout = await client.checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"],
       customer_email: user.email,
       metadata: { orderId: order.id, store: "nuvora" },
       ...(stripeTest
