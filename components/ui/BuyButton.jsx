@@ -50,11 +50,9 @@ export default function BuyButton({ productId }) {
             ? "Checking checkout…"
             : !mode.available
               ? "Checkout unavailable"
-              : mode.test
-                ? "Checkout"
-                : demo
-                  ? "Place demo order · No charge"
-                  : "Buy Now"}
+              : demo
+                ? "Place demo order · No charge"
+                : "Buy Now"}
       </button>
       {mode?.test && mode.available && (
         <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
