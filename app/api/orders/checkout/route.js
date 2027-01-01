@@ -1,3 +1,4 @@
+import { checkoutNotice } from "@/lib/checkoutNotice";
 import { api, fail } from "@/lib/api";
 import { demo, stripe, stripeTest, transition } from "@/lib/payment";
 import mongoose from "mongoose";
@@ -81,14 +82,7 @@ export const POST = api("user", async ({ user, request }) => {
       customer_email: user.email,
       metadata: { orderId: order.id, store: "nuvora" },
       ...(stripeTest
-        ? {
-            custom_text: {
-              submit: {
-                message:
-                  "Test only. Use 4242 4242 4242 4242, a future expiry date and CVC 123. No charge or shipment.",
-              },
-            },
-          }
+        ? { custom_text: { submit: { message: checkoutNotice } } }
         : {}),
       line_items: [
         {
