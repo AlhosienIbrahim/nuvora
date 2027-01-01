@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import { useAuth, useHasMounted } from "@/components/providers/AuthProvider";
 import { samplePage } from "@/lib/catalogPreview";
@@ -306,33 +307,7 @@ function HomeContent() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-12 bg-slate-900 dark:bg-slate-950 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-linear-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
-                <ShoppingBag className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-lg font-bold text-white">Nuvora</span>
-            </div>
-            <div className="flex items-center gap-8">
-              <Link
-                href="/products"
-                className="text-slate-400 hover:text-white transition-colors text-sm"
-              >
-                Products
-              </Link>
-
-              <span className="text-slate-600 text-sm">Privacy Policy</span>
-              <span className="text-slate-600 text-sm">Terms of Service</span>
-            </div>
-            <div className="text-slate-500 text-sm">
-              © {new Date().getFullYear()} Nuvora. All rights reserved.
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
