@@ -26,7 +26,7 @@ npm ci
 npm run local
 ```
 
-Open [127.0.0.1:3000](http://127.0.0.1:3000). A fresh installation includes four products and a local admin account. No Atlas or Stripe account is required for this walkthrough.
+Open [127.0.0.1:3000](http://127.0.0.1:3000). A fresh installation includes twelve products and a local admin account. No Atlas or Stripe account is required for this walkthrough.
 
 1. Register a customer account and select a product.
 2. Choose **Place demo order · No charge**. Check **Orders** and **Notifications**.

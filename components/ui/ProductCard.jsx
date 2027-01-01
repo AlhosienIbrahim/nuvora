@@ -5,8 +5,10 @@ export default function ProductCard({ product }) {
 
   return (
     <Link href={`/products/${product._id ?? product.id}`}>
-      <div className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100
-        dark:border-gray-700 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 hover:-translate-y-1">
+      <div
+        className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100
+        dark:border-gray-700 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 hover:-translate-y-1"
+      >
         <div className="relative aspect-square overflow-hidden bg-gray-100 dark:bg-gray-700">
           <img
             src={product.imageUrl}
@@ -22,8 +24,10 @@ export default function ProductCard({ product }) {
           )}
         </div>
         <div className="p-5">
-          <div className="text-xs text-indigo-600 dark:text-indigo-400
-            font-medium mb-2 uppercase tracking-wide">
+          <div
+            className="text-xs text-indigo-600 dark:text-indigo-400
+            font-medium mb-2 uppercase tracking-wide"
+          >
             {product.category}
           </div>
           <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-1">
@@ -34,10 +38,15 @@ export default function ProductCard({ product }) {
           </p>
           <div className="flex items-center justify-between">
             <span className="text-2xl font-bold text-gray-900 dark:text-white">
-              {currency === "USD" ? "$" : `${currency} `}{product.price.toFixed(2)}
+              {currency === "USD" ? "$" : `${currency} `}
+              {product.price.toFixed(2)}
             </span>
             <span className="text-sm text-gray-500 dark:text-gray-400">
-              {product.stock > 0 ? `${product.stock} in stock` : "Sold out"}
+              {product.preview
+                ? "Preview"
+                : product.stock > 0
+                  ? `${product.stock} in stock`
+                  : "Sold out"}
             </span>
           </div>
         </div>

@@ -1,0 +1,122 @@
+[
+  {
+    "title": "MacBook Air",
+    "category": "Laptops",
+    "price": 999,
+    "imageUrl": "/products/laptop.jpg",
+    "description": "A slim silver laptop for everyday work, study and travel.",
+    "stock": 12,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Wireless Earbuds",
+    "category": "Audio",
+    "price": 79,
+    "imageUrl": "/products/wireless-earbuds.jpg",
+    "description": "Compact Bluetooth headphones with a pocket charging case.",
+    "stock": 12,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "iPad",
+    "category": "Tablets",
+    "price": 449,
+    "imageUrl": "/products/tablet.jpg",
+    "description": "A vivid touchscreen tablet for sketching, reading and streaming.",
+    "stock": 12,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "iPhone",
+    "category": "Smartphones",
+    "price": 599,
+    "imageUrl": "/products/smartphone.jpg",
+    "description": "A pocket-sized smartphone for photography and everyday calls.",
+    "stock": 12,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Studio Headphones",
+    "category": "Audio",
+    "price": 129,
+    "imageUrl": "/products/headphones.jpg",
+    "description": "Padded over-ear headphones for music, podcasts and long listening sessions.",
+    "stock": 18,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Mirrorless Camera",
+    "category": "Cameras",
+    "price": 749,
+    "imageUrl": "/products/camera.jpg",
+    "description": "A compact Sony camera with interchangeable lenses for travel and portraits.",
+    "stock": 6,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Sport Smartwatch",
+    "category": "Wearables",
+    "price": 219,
+    "imageUrl": "/products/watch.jpg",
+    "description": "A black smartwatch with a comfortable sport band and a bright square display.",
+    "stock": 11,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Mechanical Keyboard",
+    "category": "Accessories",
+    "price": 89,
+    "imageUrl": "/products/keyboard.jpg",
+    "description": "Backlit keys and tactile switches for evening work and gaming.",
+    "stock": 15,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Portable Bluetooth Speaker",
+    "category": "Audio",
+    "price": 99,
+    "imageUrl": "/products/speaker.jpg",
+    "description": "A compact JBL speaker with a textured grille for listening on the go.",
+    "stock": 14,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Wireless Game Controller",
+    "category": "Gaming",
+    "price": 69,
+    "imageUrl": "/products/controller.jpg",
+    "description": "A two-tone controller with dual analog sticks and a built-in touchpad.",
+    "stock": 19,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "Precision Mouse",
+    "category": "Accessories",
+    "price": 49,
+    "imageUrl": "/products/mouse.jpg",
+    "description": "A sculpted wireless mouse with side buttons and a smooth scroll wheel.",
+    "stock": 23,
+    "currency": "USD",
+    "isActive": true
+  },
+  {
+    "title": "All-in-One Desktop",
+    "category": "Computers",
+    "price": 1199,
+    "imageUrl": "/products/desktop.jpg",
+    "description": "A silver desktop computer with an integrated display for a tidy workspace.",
+    "stock": 5,
+    "currency": "USD",
+    "isActive": true
+  }
+]

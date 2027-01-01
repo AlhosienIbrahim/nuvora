@@ -11,7 +11,15 @@ const aliases = {
   تابلت: "tablet",
   ايباد: "ipad",
   سماعة: "earbuds",
-  سماعات: "earbuds",
+  سماعات: "audio",
+  كاميرا: "camera",
+  ساعة: "watch",
+  ماوس: "mouse",
+  كيبورد: "keyboard",
+  سبيكر: "speaker",
+  كمبيوتر: "desktop",
+  دراع: "controller",
+  هيدفون: "headphones",
 };
 export const POST = api("user", async ({ request }) => {
   const { message } = await request.json();

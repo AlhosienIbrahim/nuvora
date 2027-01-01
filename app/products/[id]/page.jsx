@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Package, Loader2, Check, AlertCircle } from "lucide-react";
+import { previews } from "@/lib/catalogPreview";
 import BuyButton from "@/components/ui/BuyButton";
 
 function ProductContent() {
@@ -15,6 +16,12 @@ function ProductContent() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
+        if (params.id.startsWith("preview-")) {
+          const sample = previews.find((p) => p._id === params.id);
+          if (!sample) throw new Error("Product not found");
+          setProduct(sample);
+          return;
+        }
         const res = await fetch(`/api/products/${params.id}`);
 
         if (!res.ok)
@@ -95,7 +102,9 @@ function ProductContent() {
                 </p>
 
                 <div className="flex items-center gap-2 mb-6">
-                  {product.stock > 0 ? (
+                  {product.preview ? (
+                    <span>Sample product · Live inventory unavailable</span>
+                  ) : product.stock > 0 ? (
                     <>
                       <Check className="w-5 h-5 text-green-500" />
                       <span className="text-green-600 font-medium">
@@ -119,7 +128,11 @@ function ProductContent() {
                   </span>
                 </div>
 
-                {product.stock > 0 ? (
+                {product.preview ? (
+                  <Link href="/products" className="store-button">
+                    Back to catalog
+                  </Link>
+                ) : product.stock > 0 ? (
                   <BuyButton productId={product._id} />
                 ) : (
                   <button

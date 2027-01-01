@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth, useHasMounted } from "@/components/providers/AuthProvider";
+import { samplePage } from "@/lib/catalogPreview";
 import ProductCard from "@/components/ui/ProductCard";
 import {
   ShoppingBag,
@@ -23,20 +24,31 @@ function HomeContent() {
   const [productsLoading, setProductsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const res = await fetch("/api/products");
-        if (res.ok) {
-          const data = await res.json();
-          setProducts(data.slice(0, 4));
-        }
-      } catch (err) {
-        console.error("Failed to fetch products:", err);
-      } finally {
+    let active = true;
+    const preview = () => {
+      if (active) {
+        setProducts(samplePage("", 1).items);
         setProductsLoading(false);
       }
     };
-    fetchProducts();
+    const timer = setTimeout(preview, 1800);
+    fetch("/api/products?page=1")
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((data) => {
+        if (active) {
+          setProducts(data.items);
+          setProductsLoading(false);
+        }
+      })
+      .catch(preview)
+      .finally(() => clearTimeout(timer));
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, []);
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
@@ -61,7 +73,9 @@ function HomeContent() {
                 </span>
               </h1>
               <p className="text-lg text-slate-600 dark:text-slate-400 max-w-lg mb-8 leading-relaxed">
-                Discover our handpicked collection of premium digital and physical products. Secure checkout, fast delivery, and exceptional quality guaranteed.
+                Discover our handpicked collection of premium digital and
+                physical products. Secure checkout, fast delivery, and
+                exceptional quality guaranteed.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -223,7 +237,9 @@ function HomeContent() {
                 Featured Products
               </h2>
               <p className="text-slate-600 dark:text-slate-400">
-                Explore our most popular items
+                {products[0]?.preview
+                  ? "Sample catalog · Live inventory is temporarily unavailable."
+                  : "Explore our most popular items"}
               </p>
             </div>
             <Link
@@ -241,7 +257,10 @@ function HomeContent() {
           ) : products.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {products.map((product) => (
-                <ProductCard key={product._id ?? product.id} product={product} />
+                <ProductCard
+                  key={product._id ?? product.id}
+                  product={product}
+                />
               ))}
             </div>
           ) : (

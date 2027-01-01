@@ -1,4 +1,5 @@
-import {homedir} from "node:os";
+import catalog from "../lib/catalog.json" with { type: "json" };
+import { homedir } from "node:os";
 import { MongoMemoryReplSet } from "mongodb-memory-server-core";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { randomBytes } from "node:crypto";
@@ -17,45 +18,7 @@ const replica = await MongoMemoryReplSet.create({
 const uri = replica.getUri("nuvora");
 await mongoose.connect(uri);
 if (!(await Product.exists({}))) {
-  await Product.create(
-    [
-      [
-        "MacBook Air",
-        "Laptops",
-        999,
-        "laptop",
-        "A slim silver laptop for everyday work, study and travel.",
-      ],
-      [
-        "Wireless Earbuds",
-        "Audio",
-        79,
-        "wireless-earbuds",
-        "Compact Bluetooth headphones with a pocket charging case.",
-      ],
-      [
-        "iPad",
-        "Tablets",
-        449,
-        "tablet",
-        "A vivid touchscreen tablet for sketching, reading and streaming.",
-      ],
-      [
-        "iPhone",
-        "Smartphones",
-        599,
-        "smartphone",
-        "A pocket-sized smartphone for photography and everyday calls.",
-      ],
-    ].map(([title, category, price, image, description]) => ({
-      title,
-      category,
-      price,
-      imageUrl: "/products/" + image + ".jpg",
-      description,
-      stock: 12,
-    })),
-  );
+  await Product.create(catalog);
 }
 const email = "admin@nuvora.test";
 if (!(await User.exists({ email }))) {
